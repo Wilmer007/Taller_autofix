@@ -4,6 +4,7 @@ class CampoTexto extends StatelessWidget {
   final TextEditingController controller;
   final String etiqueta;
   final TextInputType tipo;
+  final int lineas;
   final String? Function(String?)? validator;
 
   const CampoTexto({
@@ -11,6 +12,7 @@ class CampoTexto extends StatelessWidget {
     required this.controller,
     required this.etiqueta,
     this.tipo = TextInputType.text,
+    this.lineas = 1,
     this.validator,
   });
 
@@ -20,10 +22,12 @@ class CampoTexto extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 16),
       child: TextFormField(
         controller: controller,
-        keyboardType: tipo,
+        keyboardType: lineas > 1 ? TextInputType.multiline : tipo,
+        maxLines: lineas,
         decoration: InputDecoration(
           labelText: etiqueta,
           border: const OutlineInputBorder(),
+          alignLabelWithHint: lineas > 1,
         ),
         validator: validator,
       ),

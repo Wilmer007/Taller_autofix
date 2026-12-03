@@ -37,7 +37,7 @@ class _ClienteFormScreenState extends State<ClienteFormScreen> {
       id: widget.cliente?.id ?? '',
       nombre: _nombre.text.trim(),
       telefono: _telefono.text.trim(),
-      correo: _correo.text.trim(),
+      correo: _correo.text.trim().toLowerCase(),
       direccion: _direccion.text.trim(),
     );
     try {

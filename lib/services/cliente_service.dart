@@ -34,5 +34,26 @@ class ClienteService {
     }
     batch.delete(_col.doc(id));
     await batch.commit();
+
+    
+  }
+    // Busca la ficha del cliente que inició sesión; si no está enlazada,
+  // intenta enlazarla por correo
+  Future<Cliente?> clienteDeUsuario(String uid, String correo) async {
+    final porUid = await _col.where('usuarioId', isEqualTo: uid).limit(1).get();
+    if (porUid.docs.isNotEmpty) return Cliente.fromDoc(porUid.docs.first);
+    if (correo.isEmpty) return null;
+
+    final porCorreo = await _col
+        .where('correo', isEqualTo: correo.toLowerCase())
+        .limit(1)
+        .get();
+    if (porCorreo.docs.isEmpty) return null;
+
+    final doc = porCorreo.docs.first;
+    final actual = doc.data()['usuarioId'] ?? '';
+    if (actual.isNotEmpty && actual != uid) return null; // ya es de otra cuenta
+    await doc.reference.update({'usuarioId': uid});
+    return Cliente.fromDoc(doc);
   }
 }
