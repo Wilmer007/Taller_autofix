@@ -11,6 +11,8 @@ import '../services/vehiculo_service.dart';
 import '../utils/estados.dart';
 import 'orden_detalle_screen.dart';
 
+import 'historial_vehiculo_screen.dart';
+
 class HomeCliente extends StatefulWidget {
   final Usuario usuario;
   const HomeCliente({super.key, required this.usuario});
@@ -164,6 +166,14 @@ class _ListaVehiculos extends StatelessWidget {
               leading: const Icon(Icons.directions_car),
               title: Text('${v.marca} ${v.modelo} ${v.anio}'),
               subtitle: Text('Placa ${v.placa}'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      HistorialVehiculoScreen(vehiculo: v, esEmpleado: false),
+                ),
+              ),
             );
           },
         );

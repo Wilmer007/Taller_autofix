@@ -5,6 +5,7 @@ import '../services/cliente_service.dart';
 import '../services/vehiculo_service.dart';
 import 'cliente_form_screen.dart';
 import 'vehiculo_form_screen.dart';
+import 'historial_vehiculo_screen.dart';
 
 class ClienteDetalleScreen extends StatelessWidget {
   final String clienteId;
@@ -131,16 +132,32 @@ class ClienteDetalleScreen extends StatelessWidget {
                                   clienteId: cliente.id, vehiculo: v),
                             ),
                           ),
-                          trailing: IconButton(
-                            icon: const Icon(Icons.delete_outline),
-                            onPressed: () async {
-                              final ok = await _confirmar(
-                                context,
-                                'Eliminar vehículo',
-                                '¿Eliminar el vehículo con placa ${v.placa}?',
-                              );
-                              if (ok) await VehiculoService().eliminar(v.id);
-                            },
+                                                    trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconButton(
+                                icon: const Icon(Icons.history),
+                                tooltip: 'Historial',
+                                onPressed: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => HistorialVehiculoScreen(
+                                        vehiculo: v, esEmpleado: true),
+                                  ),
+                                ),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.delete_outline),
+                                onPressed: () async {
+                                  final ok = await _confirmar(
+                                    context,
+                                    'Eliminar vehículo',
+                                    '¿Eliminar el vehículo con placa ${v.placa}?',
+                                  );
+                                  if (ok) await VehiculoService().eliminar(v.id);
+                                },
+                              ),
+                            ],
                           ),
                         );
                       },

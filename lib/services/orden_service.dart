@@ -21,6 +21,13 @@ class OrdenService {
       .snapshots()
       .map((d) => d.exists ? OrdenTrabajo.fromDoc(d) : null);
 
+      Stream<List<OrdenTrabajo>> deVehiculo(String clienteId, String vehiculoId) =>
+      _col
+          .where('clienteId', isEqualTo: clienteId)
+          .where('vehiculoId', isEqualTo: vehiculoId)
+          .snapshots()
+          .map(_ordenar);
+
   Future<void> crear(OrdenTrabajo o) => _col.add({
         ...o.toMap(),
         'aprobadaPorCliente': false,

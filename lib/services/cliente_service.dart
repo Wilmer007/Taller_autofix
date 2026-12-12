@@ -19,8 +19,11 @@ class ClienteService {
       .snapshots()
       .map((doc) => doc.exists ? Cliente.fromDoc(doc) : null);
 
-  Future<void> crear(Cliente c) =>
-      _col.add({...c.toMap(), 'creadoEn': FieldValue.serverTimestamp()});
+Future<void> crear(Cliente c) => _col.add({
+        ...c.toMap(),
+        'usuarioId': '',
+        'creadoEn': FieldValue.serverTimestamp(),
+      });
 
   Future<void> actualizar(Cliente c) => _col.doc(c.id).update(c.toMap());
 
