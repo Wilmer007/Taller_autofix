@@ -82,4 +82,11 @@ usuarios ──(usuarioId)── clientes ──(clienteId)── vehiculos
                                           │
                                   resultados (ordenId)
 
-NOTAS SEMANA 1: Se instalaron todas las dependencias y herramientas necesarias para lograr levantar el proyecto y vincularlo con Firebase como base de datos. Cabe mencionar que flutter y firebase nunca han sido usado por mi persona y tampoco se han instalado ni configurado en mi dispositivo , por lo que la instalacion ha tomado una considerable cantidad de tiempo. Se definieron los requisitos funcionales 
+
+
+
+App móvil Flutter (Dart)  ←→  Firebase
+ ├─ screens/  (pantallas)       ├─ Authentication  (inicio de sesión)
+ ├─ services/ (lógica y acceso  ├─ Cloud Firestore (base de datos en tiempo real)
+ │            a datos)          └─ Reglas de seguridad (control de acceso)
+ └─ models/   (datos)

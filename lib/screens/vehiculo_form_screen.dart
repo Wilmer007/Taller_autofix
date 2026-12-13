@@ -50,6 +50,15 @@ class _VehiculoFormScreenState extends State<VehiculoFormScreen> {
       kilometraje: int.tryParse(_km.text.trim()) ?? 0,
     );
     try {
+            if (await _service.placaExiste(v.placa, exceptoId: widget.vehiculo?.id)) {
+        if (mounted) {
+          setState(() => _guardando = false);
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Ya existe un vehículo con esa placa')),
+          );
+        }
+        return;
+      }
       if (widget.vehiculo == null) {
         await _service.crear(v);
       } else {

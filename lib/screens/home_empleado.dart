@@ -12,6 +12,7 @@ import 'citas_screen.dart';
 import 'clientes_screen.dart';
 import 'orden_detalle_screen.dart';
 import 'ordenes_screen.dart';
+import 'usuarios_screen.dart';
 
 class HomeEmpleado extends StatelessWidget {
   final Usuario usuario;
@@ -59,6 +60,8 @@ class HomeEmpleado extends StatelessWidget {
           _acceso(context, Icons.event, 'Citas', const CitasScreen()),
           _acceso(context, Icons.build, 'Órdenes de trabajo',
               const OrdenesScreen()),
+                        _acceso(context, Icons.admin_panel_settings, 'Usuarios y roles',
+              UsuariosScreen(miUid: usuario.uid)),
         ],
       ),
     );

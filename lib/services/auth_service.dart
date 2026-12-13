@@ -39,6 +39,8 @@ class AuthService {
     }
     return Usuario.fromMap(uid, doc.data()!);
   }
+    Future<void> recuperarPassword(String correo) =>
+      _auth.sendPasswordResetEmail(email: correo);
 }
 
 String mensajeErrorAuth(String code) {

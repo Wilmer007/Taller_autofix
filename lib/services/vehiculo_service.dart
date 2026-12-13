@@ -17,4 +17,9 @@ class VehiculoService {
   Future<void> actualizar(Vehiculo v) => _col.doc(v.id).update(v.toMap());
 
   Future<void> eliminar(String id) => _col.doc(id).delete();
+
+    Future<bool> placaExiste(String placa, {String? exceptoId}) async {
+    final snap = await _col.where('placa', isEqualTo: placa).limit(2).get();
+    return snap.docs.any((d) => d.id != exceptoId);
+  }
 }

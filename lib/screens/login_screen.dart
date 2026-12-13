@@ -18,11 +18,32 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _cargando = false;
   String? _error;
 
+    Future<void> _recuperar() async {
+    final correo = _correoCtrl.text.trim();
+    if (!correo.contains('@')) {
+      setState(() => _error = 'Escribe tu correo arriba para recuperar tu contraseña');
+      return;
+    }
+    try {
+      await _auth.recuperarPassword(correo);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+              content: Text('Si el correo está registrado, recibirás un mensaje para restablecer tu contraseña')),
+        );
+      }
+    } on FirebaseAuthException catch (e) {
+      if (mounted) setState(() => _error = mensajeErrorAuth(e.code));
+    }
+  }
+
   @override
   void dispose() {
     _correoCtrl.dispose();
     _passCtrl.dispose();
     super.dispose();
+
+    
   }
 
   Future<void> _iniciarSesion() async {
@@ -95,6 +116,11 @@ class _LoginScreenState extends State<LoginScreen> {
                               child: CircularProgressIndicator(strokeWidth: 2))
                           : const Text('Iniciar sesión'),
                     ),
+                  ),
+
+                                    TextButton(
+                    onPressed: _recuperar,
+                    child: const Text('¿Olvidaste tu contraseña?'),
                   ),
                   TextButton(
                     onPressed: () => Navigator.push(

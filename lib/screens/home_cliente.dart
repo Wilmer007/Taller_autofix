@@ -10,6 +10,9 @@ import '../services/orden_service.dart';
 import '../services/vehiculo_service.dart';
 import '../utils/estados.dart';
 import 'orden_detalle_screen.dart';
+import 'package:intl/intl.dart';
+import '../models/cita.dart';
+import '../services/cita_service.dart';
 
 import 'historial_vehiculo_screen.dart';
 
@@ -64,18 +67,23 @@ class _HomeClienteState extends State<HomeCliente> {
           );
         }
         return DefaultTabController(
-          length: 2,
+          length: 3,
           child: Scaffold(
             appBar: AppBar(
               title: Text('Hola, ${cliente.nombre}'),
               actions: [salir],
-              bottom: const TabBar(
-                tabs: [Tab(text: 'Mis órdenes'), Tab(text: 'Mis vehículos')],
+             bottom: const TabBar(
+                tabs: [
+                  Tab(text: 'Mis órdenes'),
+                  Tab(text: 'Mis citas'),
+                  Tab(text: 'Mis vehículos'),
+                ],
               ),
             ),
             body: TabBarView(
               children: [
                 _ListaOrdenes(clienteId: cliente.id),
+                _ListaCitas(clienteId: cliente.id),
                 _ListaVehiculos(clienteId: cliente.id),
               ],
             ),
@@ -174,6 +182,43 @@ class _ListaVehiculos extends StatelessWidget {
                       HistorialVehiculoScreen(vehiculo: v, esEmpleado: false),
                 ),
               ),
+            );
+          },
+        );
+      },
+    );
+  }
+}
+class _ListaCitas extends StatelessWidget {
+  final String clienteId;
+  const _ListaCitas({required this.clienteId});
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<List<Cita>>(
+      stream: CitaService().deCliente(clienteId),
+      builder: (context, snap) {
+        if (snap.hasError) {
+          return const Center(child: Text('Error al cargar tus citas'));
+        }
+        if (!snap.hasData) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        // Las más recientes primero
+        final lista = snap.data!.reversed.toList();
+        if (lista.isEmpty) {
+          return const Center(child: Text('No tienes citas'));
+        }
+        return ListView.builder(
+          itemCount: lista.length,
+          itemBuilder: (context, i) {
+            final c = lista[i];
+            return ListTile(
+              leading: const Icon(Icons.event),
+              title: Text(c.motivo),
+              subtitle: Text(
+                  '${DateFormat('dd/MM/yyyy HH:mm').format(c.fecha)} · ${c.placa}'),
+              trailing: Chip(label: Text(etiquetaEstado(c.estado))),
             );
           },
         );

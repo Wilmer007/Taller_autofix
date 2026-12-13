@@ -15,4 +15,10 @@ class CitaService {
 
   Future<void> cambiarEstado(String id, String estado) =>
       _col.doc(id).update({'estado': estado});
+
+        Stream<List<Cita>> deCliente(String clienteId) => _col
+      .where('clienteId', isEqualTo: clienteId)
+      .snapshots()
+      .map((snap) => snap.docs.map(Cita.fromDoc).toList()
+        ..sort((a, b) => a.fecha.compareTo(b.fecha)));
 }
